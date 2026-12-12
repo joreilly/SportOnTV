@@ -1,0 +1,8 @@
+Sport on TV lists the live sport on TV today and over the coming days in Ireland and the UK, with the channels showing each event.
+
+- Football, rugby, golf, tennis, basketball, darts, snooker and NFL
+- Sky Sports, TNT Sports, Premier Sports and free-to-air channels (RTÉ, Virgin Media, TG4, BBC, ITV, Channel 4 and 5)
+- What's on now and later, with finished events hidden
+- Tap an event to see its full description
+
+Sport on TV is an open source Kotlin Multiplatform sample: https://github.com/joreilly/SportOnTV

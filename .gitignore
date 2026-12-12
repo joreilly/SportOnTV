@@ -5,3 +5,10 @@
 .gradle
 **/.idea/*
 
+/keystore.properties
+api-*.json
+fastlane/report.xml
+fastlane/README.md
+fastlane/Preview.html
+fastlane/test_output
+fastlane/metadata/android/screenshots.html

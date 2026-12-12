@@ -17,7 +17,12 @@ kotlin {
 
     android {
         namespace = "dev.johnoreilly.sportontv.shared"
-        compileSdk = libs.versions.android.compileSdk.get().toInt()
+        // Compose 1.13's AAR metadata requires 37.1, which release builds check.
+        compileSdk {
+            version = release(libs.versions.android.compileSdk.get().toInt()) {
+                minorApiLevel = libs.versions.android.compileSdkMinor.get().toInt()
+            }
+        }
         minSdk = libs.versions.android.minSdk.get().toInt()
     }
 

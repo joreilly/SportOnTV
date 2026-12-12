@@ -1,0 +1,75 @@
+# https://docs.fastlane.tools/actions/
+
+default_platform :android
+
+platform :android do
+
+    # Bump for each upload: Play rejects a version code it has seen before.
+    versionNum = 1
+
+    def build_bundle(versionNum)
+        gradle(task: 'clean')
+        gradle(
+            task: ":androidApp:bundleRelease",
+            properties: { 'versionNum' => versionNum }
+        )
+    end
+
+    desc "Runs the shared tests"
+    lane :test do
+        gradle(task: ":composeApp:jvmTest")
+    end
+
+    desc "Build a release bundle and upload it to the Play internal test track"
+    lane :deployInternalTest do |options|
+        build_bundle(versionNum)
+        supply(
+            track: "internal",
+            # Play only accepts "draft" releases until the app has been through review once.
+            release_status: options[:draft] ? "draft" : "completed",
+            aab: "androidApp/build/outputs/bundle/release/androidApp-release.aab",
+            skip_upload_apk: true,
+            skip_upload_metadata: true,
+            skip_upload_images: true,
+            skip_upload_screenshots: true
+        )
+    end
+
+    desc "Build a release bundle without uploading it"
+    lane :buildApp do |options|
+        build_bundle(versionNum)
+    end
+
+    desc "Upload the store listing (fastlane/metadata/android: text, icon, feature graphic, screenshots) to Play"
+    lane :uploadMetadata do |options|
+        # Screenshots come from the app running in apksim with a 1080x1920 profile: Play rejects
+        # phone screenshots longer than 2:1, and apksim's default phone is 1080x2400.
+        # supply looks up a release to attach changelogs to even when skipping them, so point
+        # it at the internal track (run deployInternalTest first on a new app).
+        supply(
+            track: "internal",
+            skip_upload_apk: true,
+            skip_upload_aab: true,
+            skip_upload_changelogs: true,
+            skip_upload_metadata: false,
+            skip_upload_images: false,
+            skip_upload_screenshots: false
+        )
+    end
+
+    desc "Promote the current internal-track release to production in Play Store"
+    lane :promoteAppToProd do |options|
+        # A promote-only run: no AAB is uploaded, so changelogs must be skipped too or supply
+        # errors with "no version code given".
+        supply(
+            track: "internal",
+            track_promote_to: "production",
+            skip_upload_apk: true,
+            skip_upload_aab: true,
+            skip_upload_metadata: true,
+            skip_upload_changelogs: true,
+            skip_upload_images: true,
+            skip_upload_screenshots: true
+        )
+    end
+end
