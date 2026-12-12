@@ -22,8 +22,7 @@ its `/epg?d=YYYY-MM-DD&r=ie|uk` route:
 
 Sky's guide endpoint is what sky.com's own TV guide uses, not a documented API, so it may change or
 disappear, and the app has no other source. Because the parsing lives in the Worker, a fix there
-reaches every user without an app update. Check Sky's terms before relying on it in a published
-app.
+reaches every user without an app update.
 
 The app uses the deployed Worker at `https://sportontv.joreilly.workers.dev` by default. To use
 another deployment, or `npx wrangler dev` while working on the Worker, set it in
