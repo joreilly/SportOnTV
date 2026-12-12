@@ -50,6 +50,12 @@ test("serves the Sky guide and caches it", async () => {
   assert.equal(upstreamCalls.length, calls);
 });
 
+test("lets the web app read every response from another origin", async () => {
+  assert.equal((await get("/epg?d=2026-12-12")).headers.get("access-control-allow-origin"), "*");
+  assert.equal((await get("/epg?d=2026-12-12")).headers.get("access-control-allow-origin"), "*"); // Cached
+  assert.equal((await get("/epg?d=today")).headers.get("access-control-allow-origin"), "*");
+});
+
 test("region defaults to Ireland, and the UK is cached separately", async () => {
   await get("/epg?d=2026-12-12");
   const irelandCalls = upstreamCalls.length;

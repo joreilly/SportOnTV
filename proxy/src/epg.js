@@ -87,7 +87,8 @@ const MATCHUP = / (v|vs|@) /i;
  */
 export const SPORTS = [
   { id: "Rugby", label: "Rugby", emoji: "🏉", codes: [13], matchup: true, selectedByDefault: true },
-  { id: "Soccer", label: "Football", emoji: "⚽", codes: [8], matchup: true, selectedByDefault: true },
+  // U+FE0F asks for the colour emoji: the web app otherwise draws ⚽ from a plain text font.
+  { id: "Soccer", label: "Football", emoji: "⚽\uFE0F", codes: [8], matchup: true, selectedByDefault: true },
   { id: "Golf", label: "Golf", emoji: "⛳", codes: [9] },
   { id: "Tennis", label: "Tennis", emoji: "🎾", codes: [17] },
   { id: "Basketball", label: "Basketball", emoji: "🏀", codes: [4], matchup: true },

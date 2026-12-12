@@ -37,7 +37,7 @@ test("handles 'Live:' with and without a competition prefix", () => {
 });
 
 test("sends the app each sport's label, emoji and default, without the matching rules", () => {
-  assert.deepEqual(sportsForApp()[1], { id: "Soccer", label: "Football", emoji: "⚽", selectedByDefault: true });
+  assert.deepEqual(sportsForApp()[1], { id: "Soccer", label: "Football", emoji: "⚽\uFE0F", selectedByDefault: true });
   assert.deepEqual(sportsForApp()[2], { id: "Golf", label: "Golf", emoji: "⛳", selectedByDefault: false });
   assert.equal(sportsForApp().length, SPORTS.length);
 });

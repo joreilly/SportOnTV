@@ -1,7 +1,12 @@
 # SportOnTV
 
-Compose Multiplatform app (Android, iOS, Desktop) showing the live sport on TV in Ireland and the
-UK: football, rugby, basketball, golf, tennis and motorsport, with the channels showing it.
+![kotlin-version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fjoreilly%2FSportOnTV%2Fmain%2Fgradle%2Flibs.versions.toml&query=%24.versions.kotlin&label=kotlin&logo=kotlin&color=blue)
+
+Compose Multiplatform app (Android, iOS, Desktop, Web) showing the live sport on TV in Ireland and the
+UK, such as football, rugby, golf, tennis, basketball, darts, snooker and NFL, with the channels
+showing it.
+
+![Sport on TV running on desktop (Compose for Desktop)](/art/screenshot_desktop.png?raw=true)
 
 ## Where the listings come from
 
@@ -51,10 +56,14 @@ there and deploy (bumping `CACHE_VERSION`); the app shows it on its next load, w
 
 - Android: `./gradlew :androidApp:installDebug`
 - Desktop: `./gradlew :composeApp:run`
+- Web (Kotlin/Wasm): `./gradlew :composeApp:wasmJsBrowserDevelopmentRun`, then open
+  http://localhost:8080. `./gradlew :composeApp:wasmJsBrowserDistribution` builds a static site in
+  `composeApp/build/dist/wasmJs/productionExecutable/`.
 - iOS: open `iosApp/iosApp.xcodeproj` in Xcode
 
 ## Tests
 
 - JVM: `./gradlew :composeApp:jvmTest`
 - iOS simulator: `./gradlew :composeApp:iosSimulatorArm64Test`
+- Browser (headless Chrome): `./gradlew :composeApp:wasmJsBrowserTest`
 - Proxy: `cd proxy && npm test`
