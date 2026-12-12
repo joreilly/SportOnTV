@@ -1,7 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- A TV showing a football, with a red "live" dot. Kept inside the adaptive icon's 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Antennae -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round"
+        android:pathData="M54,36L46,27M54,36L62,27" />
+    <!-- TV body, with the screen cut out -->
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd"
+        android:pathData="M36,36H72A6,6 0,0 1,78 42V64A6,6 0,0 1,72 70H36A6,6 0,0 1,30 64V42A6,6 0,0 1,36 36ZM37,40H71A3,3 0,0 1,74 43V63A3,3 0,0 1,71 66H37A3,3 0,0 1,34 63V43A3,3 0,0 1,37 40Z" />
+    <!-- Stand -->
     <path android:fillColor="#FFFFFF"
-        android:pathData="M34,38h40a4,4 0,0 1,4 4v24a4,4 0,0 1,-4 4h-40a4,4 0,0 1,-4,-4v-24a4,4 0,0 1,4,-4zM44,74h20v3h-20z" />
+        android:pathData="M45.5,72H62.5A1.5,1.5 0,0 1,62.5 75H45.5A1.5,1.5 0,0 1,45.5 72Z" />
+    <!-- Football: the rim pentagons are clipped to the ball -->
+    <group>
+        <clip-path android:pathData="M44,53A10,10 0,1 1,64 53A10,10 0,1 1,44 53Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M44,53A10,10 0,1 1,64 53A10,10 0,1 1,44 53Z" />
+        <path android:fillColor="#4F378B" android:pathData="M54,49.6L57.234,51.949L55.998,55.751L52.002,55.751L50.766,51.949ZM54,46.7L50.862,44.42L52.06,40.73L55.94,40.73L57.138,44.42ZM59.992,51.053L61.19,47.364L65.07,47.364L66.269,51.053L63.13,53.333ZM57.703,58.097L61.582,58.097L62.781,61.786L59.643,64.067L56.504,61.786ZM50.297,58.097L51.496,61.786L48.357,64.067L45.219,61.786L46.418,58.097ZM48.008,51.053L44.87,53.333L41.731,51.053L42.93,47.364L46.81,47.364Z" />
+        <path android:strokeColor="#4F378B" android:strokeWidth="1.2" android:strokeLineCap="round"
+            android:pathData="M54,49.6L54,46.6M57.234,51.949L60.087,51.022M55.998,55.751L57.762,58.178M52.002,55.751L50.238,58.178M50.766,51.949L47.913,51.022" />
+    </group>
+    <!-- Live dot -->
+    <path android:fillColor="#FF5449"
+        android:pathData="M67.5,44.5A2,2 0,1 1,71.5 44.5A2,2 0,1 1,67.5 44.5Z" />
 </vector>

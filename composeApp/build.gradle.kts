@@ -99,6 +99,8 @@ compose.desktop {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "SportOnTV"
             packageVersion = "1.0.0"
+            macOS { iconFile = project.file("icons/icon.icns") }
+            linux { iconFile = project.file("icons/icon.png") }
         }
     }
 }
