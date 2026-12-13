@@ -66,7 +66,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import kotlin.time.Instant
 
 @Composable
-fun App() {
+fun App(pullToRefresh: Boolean = true) {
     MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
         val viewModel = koinViewModel<ListingsViewModel>()
         val state by viewModel.uiState.collectAsState()
@@ -76,6 +76,7 @@ fun App() {
             onCountrySelected = viewModel::selectCountry,
             onSportToggled = viewModel::toggleSport,
             onRefresh = viewModel::refresh,
+            pullToRefresh = pullToRefresh,
         )
     }
 }
@@ -88,6 +89,7 @@ fun ListingsScreen(
     onCountrySelected: (String) -> Unit,
     onSportToggled: (String) -> Unit,
     onRefresh: () -> Unit,
+    pullToRefresh: Boolean = true,
 ) {
     Scaffold(
         topBar = {
@@ -110,12 +112,7 @@ fun ListingsScreen(
                     if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
                 }
 
-                PullToRefreshBox(
-                    isRefreshing = state.isLoading && state.listings.isNotEmpty(),
-                    onRefresh = onRefresh,
-                    // Without clipping, the resting indicator's shadow shows below the chips.
-                    modifier = Modifier.fillMaxSize().clipToBounds(),
-                ) {
+                val content: @Composable () -> Unit = {
                     when {
                         state.listings.isNotEmpty() -> Listings(state)
                         state.isLoading -> Unit
@@ -127,6 +124,18 @@ fun ListingsScreen(
                                     .joinToString { it.label.lowercase() } + ".",
                         )
                     }
+                }
+                if (pullToRefresh) {
+                    PullToRefreshBox(
+                        isRefreshing = state.isLoading && state.listings.isNotEmpty(),
+                        onRefresh = onRefresh,
+                        // Without clipping, the resting indicator's shadow shows below the chips.
+                        modifier = Modifier.fillMaxSize().clipToBounds(),
+                    ) { content() }
+                } else {
+                    // With a TV remote, scrolling a focused row into view at the top of the list
+                    // reads as a pull and leaves the indicator stuck; Refresh is in the top bar.
+                    Box(Modifier.fillMaxSize()) { content() }
                 }
             }
         }
