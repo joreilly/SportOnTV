@@ -7,7 +7,7 @@ import { REGIONS, liveSport, sportsForApp } from "./epg.js";
 const CACHE_SECONDS = 30 * 60;
 // Bump when a change alters responses (such as adding guide channels), so deploying it takes effect
 // at once instead of after cached responses expire.
-const CACHE_VERSION = "v10";
+const CACHE_VERSION = "v11";
 
 export default {
   // The web app calls this from another origin, so every response (errors included) allows that.

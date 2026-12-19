@@ -110,10 +110,27 @@ export const sportsForApp = () =>
 
 const sportOf = (event) => SPORTS.find((sport) => sport.codes.includes(event.esg));
 
+/**
+ * The event's full title and its synopsis. Some feeds (Irish ones especially) cut a long title
+ * and carry the rest over into the synopsis, up to its first sentence break:
+ * "Live United Rugby..." + "...Championship: Leinster v Glasgow Warriors. Laya Arena hosts..."
+ */
+function titleAndSynopsis(event) {
+  const title = event.t.trim();
+  const synopsis = typeof event.sy === "string" ? event.sy.trim() : "";
+  if (!title.endsWith("...") || !synopsis.startsWith("...")) return { title, synopsis };
+  const carried = synopsis.slice(3);
+  const end = carried.search(/\.(\s|$)/);
+  const rest = end === -1 ? "" : carried.slice(end + 1).trim();
+  const tail = (end === -1 ? carried : carried.slice(0, end)).trim();
+  return { title: `${title.slice(0, -3).trim()} ${tail}`, synopsis: rest };
+}
+
 /** A Sky guide event as one of the app's live sport programmes, or null if it isn't one. */
 export function toProgramme(event) {
   if (event?.eg !== SPORT_GENRE || typeof event.t !== "string" || !Number.isFinite(event.st)) return null;
-  const live = /^live\b:?\s*(.+)$/i.exec(event.t.trim());
+  const { title, synopsis } = titleAndSynopsis(event);
+  const live = /^live\b:?\s*(.+)$/i.exec(title);
   if (!live) return null; // Replays and highlights.
   const rest = live[1];
 
@@ -127,7 +144,7 @@ export function toProgramme(event) {
     title: prefixed ? prefixed[2].trim() : rest,
     competition: prefixed ? prefixed[1].trim() : null,
     sport: sport.id,
-    description: typeof event.sy === "string" && event.sy.trim() ? event.sy.trim() : null,
+    description: synopsis || null,
     start: new Date(event.st * 1000).toISOString(),
     end: new Date((event.st + (event.d ?? 0)) * 1000).toISOString(),
   };

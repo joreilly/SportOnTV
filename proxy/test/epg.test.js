@@ -36,6 +36,23 @@ test("handles 'Live:' with and without a competition prefix", () => {
   assert.equal(nba.title, "Spurs @ Cavaliers");
 });
 
+test("rejoins a title Sky cut short and carried into the synopsis", () => {
+  const leinster = toProgramme(
+    event({
+      t: "Live United Rugby...",
+      sy: "...Championship: Leinster v Glasgow Warriors. Laya Arena hosts this URC encounter.",
+      esg: 13,
+    }),
+  );
+  assert.equal(leinster.competition, "United Rugby Championship");
+  assert.equal(leinster.title, "Leinster v Glasgow Warriors");
+  assert.equal(leinster.description, "Laya Arena hosts this URC encounter.");
+
+  const noRest = toProgramme(event({ t: "Live United Rugby...", sy: "...Championship: Connacht v Edinburgh", esg: 13 }));
+  assert.equal(noRest.title, "Connacht v Edinburgh");
+  assert.equal(noRest.description, null);
+});
+
 test("sends the app each sport's label, emoji and default, without the matching rules", () => {
   assert.deepEqual(sportsForApp()[1], { id: "Soccer", label: "Football", emoji: "⚽\uFE0F", selectedByDefault: true });
   assert.deepEqual(sportsForApp()[2], { id: "Golf", label: "Golf", emoji: "⛳", selectedByDefault: false });
