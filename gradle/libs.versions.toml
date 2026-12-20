@@ -16,7 +16,7 @@ lifecycle = "2.11.0"
 
 buildkonfig = "0.24.1"
 koin = "4.2.2"
-ktor = "3.6.2"
+ktor = "3.6.3"
 multiplatform-settings = "1.3.0"
 # npm: the time zone database kotlinx-datetime needs on Kotlin/Wasm.
 js-joda-timezone = "3.2.1"
