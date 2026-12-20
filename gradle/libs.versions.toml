@@ -10,7 +10,7 @@ android-compileSdk = "37"
 android-compileSdkMinor = "1"
 android-minSdk = "26"
 android-targetSdk = "36"
-androidx-activityCompose = "1.13.0"
+androidx-activityCompose = "1.13.1"
 compose-plugin = "1.13.0"
 lifecycle = "2.11.0"
 
